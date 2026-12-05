@@ -9,3 +9,6 @@ dist/
 *.jsonl.gz
 .DS_Store
 coverage.out
+
+# Build artifacts / uploaded archives
+*.zip
