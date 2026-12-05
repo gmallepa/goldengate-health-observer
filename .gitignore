@@ -1,0 +1,11 @@
+# Local secrets and runtime data
+.env
+.env.*
+!.env.example
+bin/
+dist/
+*.log
+*.jsonl
+*.jsonl.gz
+.DS_Store
+coverage.out

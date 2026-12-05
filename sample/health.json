@@ -1,0 +1,105 @@
+{
+  "environment": "DEMO",
+  "updated_at": "2026-12-04T18:00:00Z",
+  "processes": [
+    {
+      "name": "DEMO-FI",
+      "type": "REPLICAT",
+      "status": "RUNNING",
+      "lag_seconds": 0,
+      "checkpoint_age_seconds": 7,
+      "s3_delivery": "Healthy",
+      "snowflake_ingest": "Current"
+    },
+    {
+      "name": "DEMO-FIGG",
+      "type": "REPLICAT",
+      "status": "RUNNING",
+      "lag_seconds": 2,
+      "checkpoint_age_seconds": 5,
+      "s3_delivery": "Healthy",
+      "snowflake_ingest": "Current"
+    },
+    {
+      "name": "DEMO-FISPB",
+      "type": "REPLICAT",
+      "status": "RUNNING",
+      "lag_seconds": 0,
+      "checkpoint_age_seconds": 12,
+      "s3_delivery": "Healthy",
+      "snowflake_ingest": "Current"
+    },
+    {
+      "name": "DEMO-FLXGG",
+      "type": "REPLICAT",
+      "status": "RUNNING",
+      "lag_seconds": 5,
+      "checkpoint_age_seconds": 9,
+      "s3_delivery": "Healthy",
+      "snowflake_ingest": "Current"
+    },
+    {
+      "name": "DEMO-GWARC",
+      "type": "REPLICAT",
+      "status": "RUNNING",
+      "lag_seconds": 0,
+      "checkpoint_age_seconds": 4,
+      "s3_delivery": "Healthy",
+      "snowflake_ingest": "Current"
+    },
+    {
+      "name": "DEMO-HPCGG",
+      "type": "REPLICAT",
+      "status": "RUNNING",
+      "lag_seconds": 1,
+      "checkpoint_age_seconds": 6,
+      "s3_delivery": "Healthy",
+      "snowflake_ingest": "Current"
+    },
+    {
+      "name": "DEMO-HRXGG",
+      "type": "REPLICAT",
+      "status": "RUNNING",
+      "lag_seconds": 0,
+      "checkpoint_age_seconds": 8,
+      "s3_delivery": "Healthy",
+      "snowflake_ingest": "Current"
+    },
+    {
+      "name": "DEMO-PNM",
+      "type": "REPLICAT",
+      "status": "RUNNING",
+      "lag_seconds": 3,
+      "checkpoint_age_seconds": 5,
+      "s3_delivery": "Healthy",
+      "snowflake_ingest": "Current"
+    },
+    {
+      "name": "DEMO-R31",
+      "type": "REPLICAT",
+      "status": "RUNNING",
+      "lag_seconds": 0,
+      "checkpoint_age_seconds": 3,
+      "s3_delivery": "Healthy",
+      "snowflake_ingest": "Current"
+    },
+    {
+      "name": "DEMO-RXGG",
+      "type": "REPLICAT",
+      "status": "STOPPED",
+      "lag_seconds": 120,
+      "checkpoint_age_seconds": 190,
+      "s3_delivery": "Delayed",
+      "snowflake_ingest": "Delayed"
+    },
+    {
+      "name": "DEMO-RXHPC",
+      "type": "REPLICAT",
+      "status": "RUNNING",
+      "lag_seconds": 1,
+      "checkpoint_age_seconds": 2,
+      "s3_delivery": "Healthy",
+      "snowflake_ingest": "Current"
+    }
+  ]
+}
