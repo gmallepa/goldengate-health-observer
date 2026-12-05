@@ -3,101 +3,114 @@
   "updated_at": "2026-12-04T18:00:00Z",
   "processes": [
     {
-      "name": "DEMO-FI",
+      "name": "EXTSRC1",
+      "type": "EXTRACT",
+      "status": "RUNNING",
+      "lag_seconds": 1,
+      "checkpoint_age_seconds": 4,
+      "trail": "./dirdat/e1"
+    },
+    {
+      "name": "PMPSRC1",
+      "type": "PUMP",
+      "status": "RUNNING",
+      "lag_seconds": 0,
+      "checkpoint_age_seconds": 3,
+      "trail": "./dirdat/p1"
+    },
+    {
+      "name": "EXTSRC2",
+      "type": "EXTRACT",
+      "status": "RUNNING",
+      "lag_seconds": 2,
+      "checkpoint_age_seconds": 6,
+      "trail": "./dirdat/e2"
+    },
+    {
+      "name": "PMPSRC2",
+      "type": "PUMP",
+      "status": "RUNNING",
+      "lag_seconds": 0,
+      "checkpoint_age_seconds": 5,
+      "trail": "./dirdat/p2"
+    },
+    {
+      "name": "RORDERS",
       "type": "REPLICAT",
       "status": "RUNNING",
       "lag_seconds": 0,
       "checkpoint_age_seconds": 7,
+      "trail": "./dirdat/p1",
       "s3_delivery": "Healthy",
       "snowflake_ingest": "Current"
     },
     {
-      "name": "DEMO-FIGG",
+      "name": "RCUSTMR",
       "type": "REPLICAT",
       "status": "RUNNING",
       "lag_seconds": 2,
       "checkpoint_age_seconds": 5,
+      "trail": "./dirdat/p1",
       "s3_delivery": "Healthy",
       "snowflake_ingest": "Current"
     },
     {
-      "name": "DEMO-FISPB",
+      "name": "RPRODCT",
       "type": "REPLICAT",
       "status": "RUNNING",
       "lag_seconds": 0,
-      "checkpoint_age_seconds": 12,
-      "s3_delivery": "Healthy",
-      "snowflake_ingest": "Current"
-    },
-    {
-      "name": "DEMO-FLXGG",
-      "type": "REPLICAT",
-      "status": "RUNNING",
-      "lag_seconds": 5,
       "checkpoint_age_seconds": 9,
+      "trail": "./dirdat/p1",
       "s3_delivery": "Healthy",
       "snowflake_ingest": "Current"
     },
     {
-      "name": "DEMO-GWARC",
+      "name": "RINVNTY",
       "type": "REPLICAT",
       "status": "RUNNING",
-      "lag_seconds": 0,
-      "checkpoint_age_seconds": 4,
+      "lag_seconds": 95,
+      "checkpoint_age_seconds": 40,
+      "trail": "./dirdat/p1",
       "s3_delivery": "Healthy",
-      "snowflake_ingest": "Current"
+      "snowflake_ingest": "Delayed"
     },
     {
-      "name": "DEMO-HPCGG",
+      "name": "RPAYMNT",
+      "type": "REPLICAT",
+      "status": "ABENDED",
+      "lag_seconds": 0,
+      "checkpoint_age_seconds": 4320,
+      "trail": "./dirdat/p2",
+      "s3_delivery": "Missing",
+      "snowflake_ingest": "Failed"
+    },
+    {
+      "name": "RSHIPMT",
       "type": "REPLICAT",
       "status": "RUNNING",
       "lag_seconds": 1,
       "checkpoint_age_seconds": 6,
+      "trail": "./dirdat/p2",
       "s3_delivery": "Healthy",
       "snowflake_ingest": "Current"
     },
     {
-      "name": "DEMO-HRXGG",
-      "type": "REPLICAT",
-      "status": "RUNNING",
-      "lag_seconds": 0,
-      "checkpoint_age_seconds": 8,
-      "s3_delivery": "Healthy",
-      "snowflake_ingest": "Current"
-    },
-    {
-      "name": "DEMO-PNM",
-      "type": "REPLICAT",
-      "status": "RUNNING",
-      "lag_seconds": 3,
-      "checkpoint_age_seconds": 5,
-      "s3_delivery": "Healthy",
-      "snowflake_ingest": "Current"
-    },
-    {
-      "name": "DEMO-R31",
-      "type": "REPLICAT",
-      "status": "RUNNING",
-      "lag_seconds": 0,
-      "checkpoint_age_seconds": 3,
-      "s3_delivery": "Healthy",
-      "snowflake_ingest": "Current"
-    },
-    {
-      "name": "DEMO-RXGG",
+      "name": "RRETURN",
       "type": "REPLICAT",
       "status": "STOPPED",
-      "lag_seconds": 120,
+      "lag_seconds": 0,
       "checkpoint_age_seconds": 190,
+      "trail": "./dirdat/p2",
       "s3_delivery": "Delayed",
       "snowflake_ingest": "Delayed"
     },
     {
-      "name": "DEMO-RXHPC",
+      "name": "RAUDIT",
       "type": "REPLICAT",
       "status": "RUNNING",
-      "lag_seconds": 1,
-      "checkpoint_age_seconds": 2,
+      "lag_seconds": 0,
+      "checkpoint_age_seconds": 3,
+      "trail": "./dirdat/p2",
       "s3_delivery": "Healthy",
       "snowflake_ingest": "Current"
     }

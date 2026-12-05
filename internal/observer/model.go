@@ -30,7 +30,17 @@ type Summary struct {
 	Unhealthy     int       `json:"unhealthy"`
 	MaxLagSeconds int64     `json:"max_lag_seconds"`
 	LastUpdate    time.Time `json:"last_update"`
+
+	// Filled in by Assess (rules.go); zero when only Summarize is used.
+	OK                      int   `json:"ok"`
+	Warning                 int   `json:"warning"`
+	Critical                int   `json:"critical"`
+	MaxCheckpointAgeSeconds int64 `json:"max_checkpoint_age_seconds"`
 }
+
+// validTypes are the GoldenGate program types the observer understands.
+// An empty type is accepted for backward compatibility with older snapshots.
+var validTypes = map[string]bool{"": true, "EXTRACT": true, "PUMP": true, "REPLICAT": true, "MANAGER": true}
 
 func Load(path string) (Snapshot, error) {
 	var s Snapshot
@@ -50,10 +60,19 @@ func Load(path string) (Snapshot, error) {
 	if s.Processes == nil {
 		return s, errors.New("processes is required")
 	}
+	seen := make(map[string]bool, len(s.Processes))
 	for i, p := range s.Processes {
 		if p.Name == "" || p.Status == "" || p.LagSeconds < 0 || p.CheckpointAgeSeconds < 0 {
 			return s, fmt.Errorf("invalid process at index %d", i)
 		}
+		if !validTypes[strings.ToUpper(p.Type)] {
+			return s, fmt.Errorf("process %q has unsupported type %q", p.Name, p.Type)
+		}
+		key := strings.ToUpper(p.Name)
+		if seen[key] {
+			return s, fmt.Errorf("duplicate process name %q", p.Name)
+		}
+		seen[key] = true
 	}
 	return s, nil
 }

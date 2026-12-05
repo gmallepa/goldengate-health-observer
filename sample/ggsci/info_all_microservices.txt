@@ -1,0 +1,10 @@
+OGG (http://demo-admin:9011 DEMO_DEPLOYMENT) 1> info all
+Program     Status      Group       Type                    Lag at Chkpt  Time Since Chkpt
+
+ADMINSRVR   RUNNING
+DISTSRVR    RUNNING
+PMSRVR      RUNNING
+RECVSRVR    RUNNING
+EXTRACT     RUNNING     EXTSRC1     INTEGRATED              00:00:02      00:00:05
+REPLICAT    RUNNING     RORDERS     PARALLEL NONINTEGRATED  00:00:00      00:00:06
+REPLICAT    ABENDED     RPAYMNT     PARALLEL NONINTEGRATED  00:00:00      26:15:03
