@@ -23,3 +23,28 @@ func TestLoadInvalid(t *testing.T) {
 		t.Fatal("expected validation error")
 	}
 }
+
+func TestLoadRejectsBadTypeAndDuplicates(t *testing.T) {
+	for name, body := range map[string]string{
+		"bad type":  `{"environment":"demo","updated_at":"2026-12-04T00:00:00Z","processes":[{"name":"p","type":"TRIGGER","status":"RUNNING"}]}`,
+		"duplicate": `{"environment":"demo","updated_at":"2026-12-04T00:00:00Z","processes":[{"name":"p","status":"RUNNING"},{"name":"P","status":"RUNNING"}]}`,
+	} {
+		f := filepath.Join(t.TempDir(), "snapshot.json")
+		if err := os.WriteFile(f, []byte(body), 0600); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := Load(f); err == nil {
+			t.Fatalf("%s: expected validation error", name)
+		}
+	}
+}
+
+func TestBundledSampleIsValid(t *testing.T) {
+	s, err := Load("../../sample/health.json")
+	if err != nil {
+		t.Fatalf("sample/health.json must stay valid: %v", err)
+	}
+	if len(s.Processes) == 0 {
+		t.Fatal("sample has no processes")
+	}
+}

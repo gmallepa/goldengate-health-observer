@@ -515,3 +515,92 @@ footer {
     display: block;
   }
 }
+
+/* ---- Phase 1: health verdicts, freshness and reasons ---- */
+.kpis {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.khead .crit,
+.state.bad,
+.overall.bad,
+.freshness.bad {
+  color: #ff8f91;
+}
+
+.overall.attention {
+  color: #f5c475;
+}
+
+.overall.ok,
+.freshness.ok {
+  color: #58dfb3;
+}
+
+.freshness {
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 800;
+}
+
+.overall {
+  font-weight: 800;
+}
+
+.reasons {
+  margin: 0 0 6px;
+  padding-left: 18px;
+  color: #f5c475;
+  font-size: 12px;
+}
+
+.reasons:empty {
+  display: none;
+}
+
+.pill {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+
+.pill.ok {
+  color: #58dfb3;
+}
+
+.pill.attention {
+  color: #f5c475;
+}
+
+.pill.bad {
+  color: #ff8f91;
+}
+
+td.type {
+  font-size: 11px;
+  color: #7f97b3;
+}
+
+td.why {
+  white-space: normal;
+  min-width: 260px;
+  font-size: 12px;
+  color: #93a8c0;
+}
+
+.tablefoot {
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+@media(max-width:1300px) {
+  .kpis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media(max-width:700px) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
