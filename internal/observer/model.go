@@ -31,6 +31,7 @@ type Summary struct {
 	MaxLagSeconds int64     `json:"max_lag_seconds"`
 	LastUpdate    time.Time `json:"last_update"`
 }
+
 func Load(path string) (Snapshot, error) {
 	var s Snapshot
 	b, err := os.ReadFile(path)
