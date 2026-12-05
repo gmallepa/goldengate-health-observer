@@ -1,0 +1,24 @@
+Oracle GoldenGate Command Interpreter for Oracle
+Version 19.1.0.0.4 OGGCORE_19.1.0.0.0_PLATFORMS_191017.1054_FBO
+Linux, x64, 64bit (optimized), Oracle 19c on Oct 17 2019 21:16:29
+Operating system character set identified as UTF-8.
+
+Copyright (C) 1995, 2019, Oracle and/or its affiliates. All rights reserved.
+
+
+
+GGSCI (demo-edge-node) 1> info all
+
+Program     Status      Group       Lag at Chkpt  Time Since Chkpt
+
+MANAGER     RUNNING
+JAGENT      STOPPED
+EXTRACT     RUNNING     EXTSRC1     00:00:01      00:00:04
+EXTRACT     RUNNING     PMPSRC1     00:00:00      00:00:03
+REPLICAT    RUNNING     RORDERS     00:00:00      00:00:07
+REPLICAT    RUNNING     RINVNTY     00:01:35      00:00:40
+REPLICAT    ABENDED     RPAYMNT     00:00:00      01:12:00
+REPLICAT    STOPPED     RRETURN     00:00:00      00:03:10
+
+
+GGSCI (demo-edge-node) 2> exit
